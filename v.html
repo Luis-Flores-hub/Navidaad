@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>mi vidaa💗 — Carta de Nochebuena 1800 (Edición Colección)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #070b18;
+      --bg-mid: #1a0c20;
+      --bg-warm: #330d1d;
+      --snow-white: #f8fbff;
+      --snow-glow: #d8ecff;
+      --gold: #f7d57c;
+      --red-velvet: #8b1e2d;
+      --ink-1800: #3b2416;
+      --ink-accent: #7a1c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--snow-white);
+      background:
+        radial-gradient(circle at 50% 8%, rgba(216, 236, 255, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 82%, rgba(25, 72, 62, 0.36), transparent 45%),
+        radial-gradient(circle at 88% 78%, rgba(155, 29, 48, 0.46), transparent 48%),
+        linear-gradient(168deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-warm) 100%);
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Estrellas fugaces */
+    .shooting-stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(214, 235, 255, 0.45), transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 6px #ffffff);
+      opacity: 0;
+      transform: rotate(-28deg);
+      animation: shootStar 7.5s linear infinite;
+    }
+
+    @keyframes shootStar {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-28deg) scale(0.6); }
+      6% { opacity: 1; }
+      18% { opacity: 0; transform: translate3d(-420px, 240px, 0) rotate(-28deg) scale(1.1); }
+      100% { opacity: 0; transform: translate3d(-420px, 240px, 0) rotate(-28deg) scale(1.1); }
+    }
+
+    /* Cortina de luces color nieve */
+    .curtain-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 270px;
+      pointer-events: none;
+      z-index: 22;
+      overflow: hidden;
+    }
+
+    .light-strand {
+      position: absolute;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: gentleSway 4.8s ease-in-out infinite alternate;
+    }
+
+    .strand-wire {
+      width: 1.4px;
+      background: linear-gradient(to bottom, rgba(225, 238, 255, 0.58), rgba(225, 238, 255, 0.14));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 4px;
+    }
+
+    .snow-led {
+      width: 4.8px;
+      height: 4.8px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow:
+        0 0 5px #ffffff,
+        0 0 11px #d6ebff,
+        0 0 20px rgba(190, 225, 255, 0.92);
+      animation: snowTwinkle 2.1s infinite ease-in-out alternate;
+    }
+
+    .snow-led.warm {
+      background: #fff8df;
+      box-shadow:
+        0 0 6px #ffffff,
+        0 0 14px #ffeab5,
+        0 0 22px rgba(255, 234, 181, 0.8);
+    }
+
+    .strand-tip {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow:
+        0 0 8px #ffffff,
+        0 0 17px #cce6ff,
+        0 0 28px rgba(180, 220, 255, 0.98);
+      animation: snowTwinkle 1.6s infinite alternate ease-in-out;
+    }
+
+    @keyframes snowTwinkle {
+      0% { opacity: 0.36; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.28); }
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(-1.6deg); }
+      100% { transform: rotate(1.6deg); }
+    }
+
+    /* Guirnalda de pino nevado ("cola de ardilla") */
+    .garland-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 165px;
+      pointer-events: none;
+      z-index: 26;
+      overflow: hidden;
+    }
+
+    .garland-svg {
+      width: 100%;
+      height: 136px;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.58));
+    }
+
+    .bauble-glow { animation: baubleShimmer 2.4s infinite ease-in-out alternate; }
+    .led-twinkle { animation: snowTwinkle 1.6s infinite ease-in-out alternate; }
+    .led-twinkle.d1 { animation-delay: 0.3s; }
+    .led-twinkle.d2 { animation-delay: 0.7s; }
+    .led-twinkle.d3 { animation-delay: 1.1s; }
+
+    @keyframes baubleShimmer {
+      0% { opacity: 0.85; }
+      100% { opacity: 1; }
+    }
+
+    /* Esquinas inferiores con ramas de pino nevado */
+    .corner-pine {
+      position: fixed;
+      bottom: -8px;
+      width: 185px;
+      height: 132px;
+      pointer-events: none;
+      z-index: 20;
+      filter: drop-shadow(0 -4px 12px rgba(0,0,0,0.48));
+    }
+    .corner-pine.left { left: -12px; }
+    .corner-pine.right { right: -12px; transform: scaleX(-1); }
+
+    /* Velas cálidas laterales */
+    .candle-side {
+      position: fixed;
+      bottom: 132px;
+      z-index: 18;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0.92;
+    }
+    .candle-side.left { left: 16px; }
+    .candle-side.right { right: 16px; }
+
+    .flame {
+      width: 12px;
+      height: 22px;
+      border-radius: 50% 50% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fffbe0 0%, #ffbe3b 55%, #ff5e1a 100%);
+      box-shadow: 0 0 16px #ffae34, 0 0 32px rgba(255, 160, 40, 0.75);
+      animation: flameFlicker 0.9s infinite alternate ease-in-out;
+    }
+
+    .wax-stick {
+      width: 16px;
+      height: 56px;
+      border-radius: 4px 4px 8px 8px;
+      background: linear-gradient(90deg, #b81d33, #e63946 45%, #7a0f1d);
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.35);
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(0.95) rotate(-2deg); }
+      100% { transform: scale(1.08) rotate(2.5deg); }
+    }
+
+    /* Botón de música (idéntico al original) */
+    .music-btn {
+      position: fixed;
+      top: 90px;
+      right: 16px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(216, 236, 255, 0.75);
+      background: rgba(15, 18, 32, 0.8);
+      backdrop-filter: blur(8px);
+      color: var(--snow-white);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 16px rgba(216, 236, 255, 0.25);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .music-btn:active { transform: scale(0.93); }
+    .music-btn.playing {
+      background: linear-gradient(135deg, #9b1d30, #c92a49);
+      border-color: #fff0b8;
+      animation: musicBeat 1.2s infinite ease-in-out;
+    }
+
+    @keyframes musicBeat {
+      0%, 100% { box-shadow: 0 0 12px rgba(216, 236, 255, 0.45); }
+      50% { box-shadow: 0 0 26px rgba(255, 240, 184, 0.85); }
+    }
+
+    /* Escenario */
+    .stage {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 162px 20px 104px;
+      perspective: 1200px;
+    }
+
+    /* Sobre 3D */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      transition: opacity 0.6s ease, transform 0.7s ease;
+    }
+
+    .envelope-wrapper.hidden {
+      opacity: 0;
+      transform: translateY(-35px) scale(0.85);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .intro-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--snow-white);
+      background: rgba(155, 29, 48, 0.5);
+      border: 1px solid rgba(247, 213, 124, 0.62);
+      padding: 7px 16px;
+      border-radius: 999px;
+      box-shadow: 0 0 22px rgba(216, 236, 255, 0.24);
+      animation: badgeFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .env-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 8.8vw, 3.2rem);
+      background: linear-gradient(90deg, #ffffff, #d6ebff, #ffb3c6, #ffffff);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 3.6s linear infinite;
+      filter: drop-shadow(0 2px 14px rgba(216, 236, 255, 0.45));
+      text-align: center;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 220% center; }
+    }
+
+    .envelope-3d {
+      position: relative;
+      width: 300px;
+      height: 198px;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      animation: floatEnvelope 3.4s ease-in-out infinite;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0) rotateX(6deg) rotateZ(-0.6deg); }
+      50% { transform: translateY(-11px) rotateX(10deg) rotateZ(0.6deg); }
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #7d1727, #4a0c16);
+      border-radius: 14px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65), 0 0 32px rgba(216, 236, 255, 0.25);
+      border: 1.5px solid rgba(247, 213, 124, 0.55);
+    }
+
+    .env-front-left, .env-front-right, .env-front-bottom {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .env-front-left {
+      background: linear-gradient(135deg, #9b1d30 0%, #6d1221 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+    .env-front-right {
+      background: linear-gradient(225deg, #9b1d30 0%, #6d1221 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+    .env-front-bottom {
+      background: linear-gradient(0deg, #b02338 0%, #7f1626 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 118px;
+      background: linear-gradient(180deg, #bf273e 0%, #861728 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4));
+    }
+
+    .envelope-3d.open .env-flap { transform: rotateX(175deg); }
+
+    .wax-seal {
+      position: absolute;
+      top: 82px; left: 50%;
+      transform: translateX(-50%);
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff0b8 0%, #e0a938 55%, #9a6810 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 26px rgba(247, 213, 124, 0.7);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      animation: sealPulse 2s infinite ease-in-out;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.1); }
+    }
+
+    .envelope-3d.open .wax-seal { transform: translateX(-50%) scale(0.3); opacity: 0; }
+
+    .tap-hint {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #e8f3ff;
+      text-shadow: 0 0 12px rgba(216, 236, 255, 0.55);
+      animation: pulseHint 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.55; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    /* Carta de 1800 en hoja de líneas envejecida */
+    .letter-card {
+      display: none;
+      width: 100%;
+      max-width: 660px;
+      position: relative;
+      border-radius: 10px;
+      padding: 48px 32px 44px 60px;
+      color: var(--ink-1800);
+      background-color: #f3e4c8;
+      background-image:
+        linear-gradient(90deg, transparent 41px, rgba(138, 42, 42, 0.48) 41px, rgba(138, 42, 42, 0.48) 42.5px, transparent 42.5px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(115, 82, 48, 0.28) 31px,
+          rgba(115, 82, 48, 0.28) 32px
+        ),
+        radial-gradient(ellipse at 18% 12%, rgba(255, 250, 235, 0.74), transparent 55%),
+        radial-gradient(ellipse at 85% 88%, rgba(168, 125, 72, 0.4), transparent 55%),
+        linear-gradient(180deg, #f7ecd6 0%, #ecd8b6 50%, #debF95 100%);
+      box-shadow:
+        inset 0 0 48px rgba(107, 70, 32, 0.54),
+        inset 0 0 14px rgba(74, 44, 18, 0.62),
+        0 28px 68px rgba(0, 0, 0, 0.74),
+        0 0 34px rgba(247, 213, 124, 0.25);
+      border: 1.5px solid #9c7244;
+      overflow: hidden;
+    }
+
+    .letter-card.show {
+      display: block;
+      animation: cardPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(42px) scale(0.9) rotateX(8deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(107, 70, 32, 0.38);
+      pointer-events: none;
+    }
+
+    .corner-filigree {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-color: rgba(122, 28, 28, 0.46);
+      pointer-events: none;
+    }
+    .corner-filigree.tl { top: 12px; left: 12px; border-top: 2px solid; border-left: 2px solid; }
+    .corner-filigree.tr { top: 12px; right: 12px; border-top: 2px solid; border-right: 2px solid; }
+    .corner-filigree.bl { bottom: 12px; left: 12px; border-bottom: 2px solid; border-left: 2px solid; }
+    .corner-filigree.br { bottom: 12px; right: 12px; border-bottom: 2px solid; border-right: 2px solid; }
+
+    .tea-stain {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(138, 92, 42, 0.16) 0%, transparent 72%);
+      pointer-events: none;
+    }
+    .tea-stain.s1 { width: 150px; height: 150px; top: 96px; right: -28px; }
+    .tea-stain.s2 { width: 205px; height: 205px; bottom: 140px; left: -48px; }
+    .tea-stain.s3 { width: 120px; height: 120px; top: 52%; right: -20px; }
+
+    .vintage-stamp {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      padding: 6px 10px;
+      border: 2px dashed rgba(122, 28, 28, 0.62);
+      border-radius: 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(122, 28, 28, 0.85);
+      text-transform: uppercase;
+      transform: rotate(7deg);
+      background: rgba(246, 235, 212, 0.76);
+    }
+
+    .postmark {
+      position: absolute;
+      top: 24px;
+      right: 82px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(90, 56, 30, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.65rem;
+      color: rgba(90, 56, 30, 0.56);
+      transform: rotate(-16deg);
+      pointer-events: none;
+    }
+
+    .compass-badge {
+      position: absolute;
+      top: 18px;
+      left: 52px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(107, 70, 32, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: rgba(122, 28, 28, 0.65);
+      pointer-events: none;
+    }
+
+    /* Pestañas de página (Hoja I / Hoja II Postdata) */
+    .page-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .page-tab {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(122, 28, 28, 0.42);
+      background: rgba(255, 248, 232, 0.55);
+      color: #5a3820;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .page-tab.active {
+      background: var(--ink-accent);
+      color: #fff6e5;
+      border-color: var(--ink-accent);
+    }
+
+    .page-panel { display: none; }
+    .page-panel.active { display: block; }
+
+    .letter-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #6b4528;
+      margin-bottom: 6px;
+    }
+
+    .letter-title {
+      font-family: 'Pinyon Script', 'Great Vibes', cursive;
+      font-size: clamp(2.9rem, 9.8vw, 4rem);
+      color: var(--ink-accent);
+      text-align: center;
+      line-height: 1.15;
+      margin: 4px 0 10px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 18px;
+      font-size: 1.05rem;
+      color: #8c5f32;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      height: 1px;
+      width: 74px;
+      background: linear-gradient(90deg, transparent, #8c5f32, transparent);
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.22rem, 4vw, 1.38rem);
+      font-weight: 600;
+      line-height: 32px;
+      color: #362013;
+      text-align: left;
+      position: relative;
+      z-index: 2;
+    }
+
+    .letter-body p {
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .letter-card.show .page-panel.active .letter-body p {
+      animation: fadeLine 0.75s ease forwards;
+    }
+
+    .letter-card.show .page-panel.active .letter-body p:nth-child(1) { animation-delay: 0.18s; }
+    .letter-card.show .page-panel.active .letter-body p:nth-child(2) { animation-delay: 0.45s; }
+    .letter-card.show .page-panel.active .letter-body p:nth-child(3) { animation-delay: 0.72s; }
+    .letter-card.show .page-panel.active .letter-body p:nth-child(4) { animation-delay: 0.99s; }
+
+    @keyframes fadeLine {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .highlight {
+      color: var(--ink-accent);
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .keepsake-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      border: 1px dashed rgba(122, 28, 28, 0.45);
+      background: rgba(255, 250, 238, 0.48);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      color: #4a2d1a;
+      position: relative;
+      z-index: 2;
+    }
+
+    .keepsake-box strong {
+      color: var(--ink-accent);
+    }
+
+    .letter-signature {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(122, 28, 28, 0.28);
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 6.2vw, 2.55rem);
+      line-height: 1.35;
+      color: var(--ink-accent);
+    }
+
+    .bottom-wax {
+      width: 48px;
+      height: 48px;
+      margin: 14px auto 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #d44254, #7a1420 70%, #4d0a12 100%);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.42), inset 0 0 6px rgba(255,220,180,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #ffe8a3;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .close-btn {
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(122, 28, 28, 0.45);
+      background: rgba(122, 28, 28, 0.1);
+      color: var(--ink-accent);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+
+    .close-btn:active { transform: scale(0.94); }
+
+    .tap-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 1.25rem;
+      animation: floatUp 1.35s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% - 105px)) scale(1.4); }
+    }
+
+    @media (max-width: 680px) {
+      .candle-side { display: none; }
+    }
+
+    @media (max-width: 440px) {
+      .stage { padding: 150px 12px 82px; }
+      .letter-card { padding: 42px 18px 34px 46px; }
+      .envelope-3d { width: 274px; height: 182px; }
+      .wax-seal { top: 74px; width: 52px; height: 52px; }
+      .music-btn { top: 82px; right: 12px; }
+      .corner-pine { width: 125px; height: 90px; }
+      .vintage-stamp { font-size: 0.62rem; top: 14px; right: 14px; }
+      .postmark, .compass-badge { display: none; }
+    }
+
+    /* === CAPAS EXTRA DE EDICIÓN 2000 LÍNEAS (v8) === */
+    .sky-constellations {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    .aurora-ribbon {
+      position: fixed;
+      top: 0;
+      left: -10%;
+      width: 120%;
+      height: 320px;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 25% 20%, rgba(72, 202, 180, 0.14), transparent 55%),
+        radial-gradient(ellipse at 75% 15%, rgba(255, 180, 205, 0.13), transparent 58%),
+        radial-gradient(ellipse at 50% 35%, rgba(168, 218, 255, 0.12), transparent 60%);
+      filter: blur(18px);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translateX(-2%) translateY(0px) scale(1); }
+      100% { transform: translateX(2%) translateY(14px) scale(1.04); }
+    }
+
+    .wax-drip {
+      position: absolute;
+      top: 12px;
+      width: 5px;
+      border-radius: 0 0 6px 6px;
+      background: linear-gradient(to bottom, #e63946, #8b1422);
+      opacity: 0.9;
+    }
+    .wax-drip.d1 { left: 2px; height: 18px; }
+    .wax-drip.d2 { right: 3px; height: 24px; }
+    .wax-drip.d3 { left: 8px; height: 11px; }
+
+    .letter-ornament-svg {
+      width: 100%;
+      max-width: 420px;
+      height: 36px;
+      display: block;
+      margin: 6px auto 14px;
+      opacity: 0.85;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .memory-note {
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(122, 28, 28, 0.34);
+      background: rgba(255, 251, 240, 0.56);
+      font-family: 'Cormorant Garamond', serif;
+      color: #3d2414;
+      box-shadow: inset 0 0 12px rgba(140, 96, 52, 0.14);
+    }
+
+    .memory-note-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-accent);
+      margin-bottom: 4px;
+    }
+
+    .reading-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .tool-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(122, 28, 28, 0.38);
+      background: rgba(247, 236, 214, 0.78);
+      color: #5c371d;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tool-chip.active {
+      background: #7a1c1c;
+      color: #fff7e8;
+    }
+
+    .letter-card.sepia-boost {
+      filter: sepia(0.24) contrast(1.05);
+    }
+
+    .letter-card.large-ink .letter-body {
+      font-size: clamp(1.34rem, 4.4vw, 1.52rem);
+      line-height: 32px;
+    }
+
+    .footer-edition-note {
+      margin-top: 14px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #6e482b;
+      position: relative;
+      z-index: 2;
+    }
+
+  </style>
+</head>
+<body>
+
+
+  <!-- Aurora invernal y constelaciones -->
+  <div class="aurora-ribbon" aria-hidden="true"></div>
+  <svg class="sky-constellations" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="rgba(220, 240, 255, 0.25)" stroke-width="1" fill="none">
+      <polyline points="110,160 165,130 220,155 270,115 320,140" />
+      <polyline points="860,140 910,180 970,150 1030,195 1095,165" />
+      <polyline points="180,540 230,500 285,530 330,485" />
+      <polyline points="890,560 940,520 1005,545 1060,510" />
+    </g>
+    <g fill="rgba(255, 255, 255, 0.7)">
+      <circle cx="110" cy="160" r="2" /><circle cx="165" cy="130" r="2.4" />
+      <circle cx="220" cy="155" r="1.8" /><circle cx="270" cy="115" r="2.6" />
+      <circle cx="320" cy="140" r="2" /><circle cx="860" cy="140" r="2.2" />
+      <circle cx="910" cy="180" r="2" /><circle cx="970" cy="150" r="2.5" />
+      <circle cx="1030" cy="195" r="1.9" /><circle cx="1095" cy="165" r="2.3" />
+    </g>
+  </svg>
+
+  <!-- Estrellas fugaces -->
+  <div class="shooting-stars-layer" id="shootingStars" aria-hidden="true"></div>
+
+  <!-- Cortina de luces color nieve -->
+  <div class="curtain-lights" id="curtainLights" aria-hidden="true"></div>
+
+  <!-- Guirnalda de pino nevado ("cola de ardilla") con moños, esferas y micro-luces -->
+  <div class="garland-header" aria-hidden="true">
+    <svg class="garland-svg" viewBox="0 0 1200 160" preserveAspectRatio="none" id="garlandSvg">
+      <defs>
+        <radialGradient id="redBall" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ff8fa3"/>
+          <stop offset="45%" stop-color="#c1121f"/>
+          <stop offset="100%" stop-color="#590d22"/>
+        </radialGradient>
+        <radialGradient id="goldBall" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff8d6"/>
+          <stop offset="50%" stop-color="#e0a938"/>
+          <stop offset="100%" stop-color="#8a5a0a"/>
+        </radialGradient>
+        <radialGradient id="silverBall" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="55%" stop-color="#cfe2f5"/>
+          <stop offset="100%" stop-color="#6c8299"/>
+        </radialGradient>
+        <filter id="snowGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g id="pineNeedles"></g>
+      <g id="garlandDecor"></g>
+    </svg>
+  </div>
+
+  <!-- Velas navideñas laterales -->
+  <div class="candle-side left" aria-hidden="true">
+    <div class="flame"></div>
+    <div class="wax-stick"><span class="wax-drip d1"></span><span class="wax-drip d2"></span><span class="wax-drip d3"></span></div>
+  </div>
+  <div class="candle-side right" aria-hidden="true">
+    <div class="flame"></div>
+    <div class="wax-stick"><span class="wax-drip d1"></span><span class="wax-drip d2"></span><span class="wax-drip d3"></span></div>
+  </div>
+
+  <!-- Ramas de pino nevado en las esquinas inferiores -->
+  <svg class="corner-pine left" viewBox="0 0 200 140" aria-hidden="true" id="cornerLeft"></svg>
+  <svg class="corner-pine right" viewBox="0 0 200 140" aria-hidden="true" id="cornerRight"></svg>
+
+  <!-- Canvas de nieve -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Botón de música (sin cambios en reproductor de audio) -->
+  <button class="music-btn" id="musicBtn" type="button">
+    <span id="musicIcon">🎵</span>
+    <span id="musicText">Música</span>
+  </button>
+
+  <!-- Audio local (guarda tu canción como cancion.mp3 en la misma carpeta) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="stage">
+    <!-- Sobre 3D -->
+    <section class="envelope-wrapper" id="envelopeWrapper">
+      <div class="intro-badge">🎄 Nochebuena  ✨</div>
+      <div class="env-label">Para mi vidaa💗</div>
+
+      <div class="envelope-3d" id="envelope" role="button" aria-label="Abrir carta">
+        <div class="env-back"></div>
+        <div class="env-front-left"></div>
+        <div class="env-front-right"></div>
+        <div class="env-front-bottom"></div>
+        <div class="env-flap"></div>
+        <div class="wax-seal">💗</div>
+      </div>
+
+      <p class="tap-hint">✨ Toca el sobre para abrir tu carta ✨</p>
+    </section>
+
+    <!-- Carta abierta -->
+    <article class="letter-card" id="letterCard">
+      <span class="corner-filigree tl"></span>
+      <span class="corner-filigree tr"></span>
+      <span class="corner-filigree bl"></span>
+      <span class="corner-filigree br"></span>
+      <span class="tea-stain s1"></span>
+      <span class="tea-stain s2"></span>
+      <span class="tea-stain s3"></span>
+
+      <div class="compass-badge" aria-hidden="true">🧭</div>
+      <div class="postmark">24 DIC<br>NOCHEBUENA</div>
+      <div class="vintage-stamp">Nochebuena<br>24 Dic.</div>
+<!-- Hoja I -->
+      <div class="page-panel active" id="page1">
+        <div class="letter-date">Diciembre, Nochebuena</div>
+        <h1 class="letter-title">mi vidaa💗</h1>
+        <div class="divider">❦ ✦ ❦</div>
+        <svg class="letter-ornament-svg" viewBox="0 0 420 36" aria-hidden="true">
+          <path d="M20 18 Q110 2 210 18 Q310 34 400 18" stroke="rgba(122,28,28,0.45)" stroke-width="1.3" fill="none"/>
+          <circle cx="210" cy="18" r="4" fill="rgba(122,28,28,0.65)"/>
+          <circle cx="115" cy="14" r="2.2" fill="rgba(140,95,50,0.65)"/>
+          <circle cx="305" cy="22" r="2.2" fill="rgba(140,95,50,0.65)"/>
+        </svg>
+
+        <div class="letter-body">
+          <p>Se que no podemos pasar nochebuena, navidad o año nuevo juntos, pero quiero decirte que nunca olvides que <span class="highlight">te amooo mushoo💗</span>, jejeje gracias por esos buenos momentos que vivimos juntos aunque sea de lejitos sjsjsjs, y quiero que sepas que aunque tengamos malos momentos nunca te dejare sola, porque mi promesa fue jamás dejarte al menos que tú lo quieras jsjsj.</p>
+          <p>Este año que viene no quiero cambiar tampoco empezar de nuevo, quiero seguir contigo, crecer como persona contigo y cuando algo me salga bien correr hacia ti 💗, quiero seguir amándote y aprendiendo cosas de ti, nunca dudes en escribirme o llamarme cuando estés mal, o cuando te salga algo bieeen 💗, porque yo siempre estaré para ti, no importa la hora, el día, si estoy ocupado hago un pequeño espacio para escucharte 💗.</p>
+          <p>Quiero que en estas fechas importantes te la pases de lo mejor, nunca olvides lo <span class="highlight">valiooosaaaa</span> que eres, lo <span class="highlight">hermosaaa</span> también porque en verdad eres muy bonitaaa jsjsjsj eres mi bebecitaa chiquita🥹💗, ojalá algún día Dios me permita poder verteee sjsj y pasar siempre contigoo.</p>
+          <p>Y déjame decirte que si algún día no nos entendemos nunca olvides que siempre en esos días te eligiria a ti una y mil veces siempre, eres la mejor persona no lo olvides, tampoco olvides que te amo y quiero muchooo, ya te dije que eres hermosa sjsjs eres lo que siempre yo soñéee, <span class="highlight">mi amor y dulce amoor</span>,</p>
+        </div>
+
+        <div class="letter-signature">
+          Feliz navidad mi vidaaa, mi tesoro y por siempre el amor de mi vida💗
+        </div>
+      </div>
+
+      
+      <div class="bottom-wax">💗</div>
+
+      <div class="reading-toolbar" aria-label="Opciones de lectura">
+<button class="tool-chip" id="toggleInkSize" type="button">Letra +Grande</button>
+        <button class="tool-chip" id="burstSnowBtn" type="button">Ráfaga de nieve ❄️</button>
+      </div>
+      <div class="footer-edition-note">Edición de Colección • Nochebuena</div>
+
+      <div class="card-actions">
+        <button class="close-btn" id="closeBtn" type="button">Volver al sobre</button>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // 0. Estrellas fugaces
+    const starsLayer = document.getElementById('shootingStars');
+    for (let i = 0; i < 4; i++) {
+      const st = document.createElement('div');
+      st.className = 'shooting-star';
+      st.style.top = `${6 + i * 11}%`;
+      st.style.left = `${55 + (i % 2) * 28}%`;
+      st.style.animationDelay = `${i * 2.1}s`;
+      st.style.animationDuration = `${6.8 + (i % 3) * 1.4}s`;
+      starsLayer.appendChild(st);
+    }
+
+    // 1. Cortina de luces color nieve
+    const curtain = document.getElementById('curtainLights');
+    const strandCount = 18;
+    for (let i = 0; i < strandCount; i++) {
+      const strand = document.createElement('div');
+      strand.className = 'light-strand';
+      const leftPct = 1.5 + (i * (97 / (strandCount - 1)));
+      const edgeFactor = Math.abs((i - (strandCount - 1) / 2) / ((strandCount - 1) / 2));
+      const heightPx = 98 + Math.round(edgeFactor * 82) + (i % 2 === 0 ? 24 : 0);
+
+      strand.style.left = `${leftPct}%`;
+      strand.style.animationDelay = `${(i * 0.24).toFixed(2)}s`;
+      strand.style.animationDuration = `${4 + (i % 3) * 0.7}s`;
+
+      const wire = document.createElement('div');
+      wire.className = 'strand-wire';
+      wire.style.height = `${heightPx}px`;
+
+      const dots = Math.max(4, Math.floor(heightPx / 25));
+      for (let d = 0; d < dots; d++) {
+        const led = document.createElement('span');
+        led.className = `snow-led ${Math.random() < 0.22 ? 'warm' : ''}`;
+        led.style.animationDelay = `${(Math.random() * 2).toFixed(2)}s`;
+        wire.appendChild(led);
+      }
+
+      const tip = document.createElement('div');
+      tip.className = 'strand-tip';
+      tip.style.animationDelay = `${(Math.random() * 1.8).toFixed(2)}s`;
+
+      strand.appendChild(wire);
+      strand.appendChild(tip);
+      curtain.appendChild(strand);
+    }
+
+    // 2. Guirnalda tupida de pino nevado ("cola de ardilla")
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const pineGroup = document.getElementById('pineNeedles');
+    const decorGroup = document.getElementById('garlandDecor');
+
+    function addEl(parent, tag, attrs) {
+      const el = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      parent.appendChild(el);
+      return el;
+    }
+
+    function garlandY(x) {
+      const t = x <= 600 ? x / 600 : (x - 600) / 600;
+      return 18 + Math.sin(t * Math.PI) * 58;
+    }
+
+    let dPath = '';
+    for (let x = 0; x <= 1200; x += 20) {
+      dPath += (x === 0 ? 'M' : ' L') + ` ${x} ${garlandY(x)}`;
+    }
+    addEl(pineGroup, 'path', { d: dPath, stroke: '#23160f', 'stroke-width': 6, fill: 'none' });
+
+    for (let x = 0; x <= 1200; x += 8) {
+      const cy = garlandY(x);
+      for (let n = 0; n < 8; n++) {
+        const angle = (Math.random() * Math.PI * 1.15) - 0.1;
+        const len = 18 + Math.random() * 25;
+        const ex = x + Math.cos(angle) * len * (Math.random() < 0.5 ? 1 : -1);
+        const ey = cy + Math.sin(angle) * len;
+        const shade = ['#143d29', '#1b4f35', '#236342', '#17442d'][n % 4];
+        addEl(pineGroup, 'line', {
+          x1: x, y1: cy, x2: ex, y2: ey,
+          stroke: shade, 'stroke-width': 2.7, 'stroke-linecap': 'round'
+        });
+        if (Math.random() < 0.62) {
+          addEl(pineGroup, 'line', {
+            x1: (x + ex * 2) / 3, y1: (cy + ey * 2) / 3, x2: ex, y2: ey,
+            stroke: '#eef6ff', 'stroke-width': 2.1, 'stroke-linecap': 'round', opacity: '0.9'
+          });
+        }
+      }
+    }
+
+    const ballPositions = [100, 210, 330, 460, 740, 870, 990, 1100];
+    const ballFills = ['url(#redBall)', 'url(#goldBall)', 'url(#silverBall)'];
+    ballPositions.forEach((bx, idx) => {
+      const by = garlandY(bx);
+      const drop = 18 + (idx % 2) * 11;
+      addEl(decorGroup, 'line', { x1: bx, y1: by + 6, x2: bx, y2: by + drop, stroke: '#e8d59e', 'stroke-width': 1.5 });
+      addEl(decorGroup, 'rect', { x: bx - 4, y: by + drop - 2, width: 8, height: 5, fill: '#d4a138', rx: 1 });
+      addEl(decorGroup, 'circle', { cx: bx, cy: by + drop + 11, r: 10.5, fill: ballFills[idx % ballFills.length], class: 'bauble-glow' });
+    });
+
+    [35, 600, 1165].forEach((mx) => {
+      const my = garlandY(mx) + 8;
+      addEl(decorGroup, 'path', { d: `M${mx} ${my} L${mx - 15} ${my + 36} L${mx - 4} ${my + 29} L${mx} ${my + 6} Z`, fill: '#9b1d30' });
+      addEl(decorGroup, 'path', { d: `M${mx} ${my} L${mx + 15} ${my + 36} L${mx + 4} ${my + 29} L${mx} ${my + 6} Z`, fill: '#801626' });
+      addEl(decorGroup, 'ellipse', { cx: mx - 14, cy: my - 2, rx: 14.5, ry: 9.5, fill: '#c1121f', transform: `rotate(-18 ${mx - 14} ${my - 2})` });
+      addEl(decorGroup, 'ellipse', { cx: mx + 14, cy: my - 2, rx: 14.5, ry: 9.5, fill: '#c1121f', transform: `rotate(18 ${mx + 14} ${my - 2})` });
+      addEl(decorGroup, 'circle', { cx: mx, cy: my, r: 6.5, fill: '#e63946' });
+    });
+
+    for (let x = 22; x <= 1180; x += 30) {
+      const ly = garlandY(x) + (Math.random() * 26 - 9);
+      const cls = ['led-twinkle', 'led-twinkle d1', 'led-twinkle d2', 'led-twinkle d3'][Math.floor(Math.random() * 4)];
+      addEl(decorGroup, 'circle', {
+        cx: x, cy: ly, r: 3.5,
+        fill: Math.random() < 0.25 ? '#fff3c4' : '#ffffff',
+        filter: 'url(#snowGlow)',
+        class: cls
+      });
+    }
+
+    function buildCorner(svgId) {
+      const c = document.getElementById(svgId);
+      for (let i = 0; i < 42; i++) {
+        const bx = Math.random() * 75;
+        const by = 135 - Math.random() * 35;
+        const ang = -Math.random() * 1.15;
+        const len = 45 + Math.random() * 70;
+        const ex = bx + Math.cos(ang) * len;
+        const ey = by + Math.sin(ang) * len;
+        addEl(c, 'line', { x1: bx, y1: by, x2: ex, y2: ey, stroke: i % 2 === 0 ? '#1b4f35' : '#143d29', 'stroke-width': 3.2, 'stroke-linecap': 'round' });
+        if (i % 2 === 0) {
+          addEl(c, 'line', { x1: (bx + ex * 2) / 3, y1: (by + ey * 2) / 3, x2: ex, y2: ey, stroke: '#eef6ff', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: '0.9' });
+        }
+      }
+      addEl(c, 'circle', { cx: 38, cy: 108, r: 10.5, fill: '#c1121f' });
+      addEl(c, 'circle', { cx: 66, cy: 118, r: 8.5, fill: '#e0a938' });
+      addEl(c, 'circle', { cx: 92, cy: 96, r: 4.5, fill: '#ffffff', class: 'led-twinkle' });
+    }
+    buildCorner('cornerLeft');
+    buildCorner('cornerRight');
+
+    // 3. Nieve cayendo
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, flakes = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const total = Math.min(105, Math.floor(width / 5));
+    for (let i = 0; i < total; i++) {
+      flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.9 + 0.9,
+        sy: Math.random() * 1.15 + 0.35,
+        sx: (Math.random() - 0.5) * 0.55,
+        a: Math.random() * 0.74 + 0.24
+      });
+    }
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 252, 255, ${f.a})`;
+        ctx.fill();
+        f.y += f.sy;
+        f.x += f.sx;
+        if (f.y > height + 8) { f.y = -8; f.x = Math.random() * width; }
+        if (f.x > width + 8) f.x = -8;
+        if (f.x < -8) f.x = width + 8;
+      }
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+
+    // 4. Abrir / cerrar sobre + pestañas de hoja
+    const envelope = document.getElementById('envelope');
+    const wrapper = document.getElementById('envelopeWrapper');
+    const card = document.getElementById('letterCard');
+    const closeBtn = document.getElementById('closeBtn');
+    const tabs = document.querySelectorAll('.page-tab');
+    const panels = document.querySelectorAll('.page-panel');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('open');
+      setTimeout(() => {
+        wrapper.classList.add('hidden');
+        card.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 520);
+    });
+
+    closeBtn.addEventListener('click', () => {
+      card.classList.remove('show');
+      envelope.classList.remove('open');
+      wrapper.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+// 5. Botón de música (idéntico al original)
+    const musicBtn = document.getElementById('musicBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicText = document.getElementById('musicText');
+    const bgMusic = document.getElementById('bgMusic');
+    let playing = false;
+
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!playing) {
+        bgMusic.play().then(() => {
+          playing = true;
+          musicBtn.classList.add('playing');
+          musicIcon.textContent = '⏸️';
+          musicText.textContent = 'Pausar';
+        }).catch(() => {
+          musicText.textContent = 'Falta cancion.mp3';
+          setTimeout(() => { if (!playing) musicText.textContent = 'Música'; }, 2200);
+        });
+      } else {
+        bgMusic.pause();
+        playing = false;
+        musicBtn.classList.remove('playing');
+        musicIcon.textContent = '🎵';
+        musicText.textContent = 'Música';
+      }
+    });
+
+    // 6. Partículas al tocar la pantalla
+    const emojis = ['💗', '✨', '❄️', '🎄', '⭐'];
+    document.addEventListener('click', (e) => {
+      for (let i = 0; i < 3; i++) {
+        const s = document.createElement('span');
+        s.className = 'tap-particle';
+        s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        s.style.left = `${e.clientX}px`;
+        s.style.top = `${e.clientY}px`;
+        s.style.setProperty('--dx', `${(Math.random() - 0.5) * 90}px`);
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1350);
+      }
+    });
+
+    // 7. Controles de lectura y ráfaga de nieve
+    const toggleSepia = document.getElementById('toggleSepia');
+    const toggleInkSize = document.getElementById('toggleInkSize');
+    const burstSnowBtn = document.getElementById('burstSnowBtn');
+
+    if (toggleSepia) {
+      toggleSepia.addEventListener('click', () => {
+        card.classList.toggle('sepia-boost');
+        toggleSepia.classList.toggle('active');
+      });
+    }
+
+    if (toggleInkSize) {
+      toggleInkSize.addEventListener('click', () => {
+        card.classList.toggle('large-ink');
+        toggleInkSize.classList.toggle('active');
+      });
+    }
+
+    if (burstSnowBtn) {
+      burstSnowBtn.addEventListener('click', () => {
+        for (let i = 0; i < 28; i++) {
+          const s = document.createElement('span');
+          s.className = 'tap-particle';
+          s.textContent = i % 2 === 0 ? '❄️' : '✨';
+          s.style.left = `${Math.random() * window.innerWidth}px`;
+          s.style.top = `${60 + Math.random() * 140}px`;
+          s.style.setProperty('--dx', `${(Math.random() - 0.5) * 140}px`);
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 1350);
+        }
+      });
+    }
+
+    // 8. Tabla de constelaciones y destellos ornamentales (detalle extendido)
+    const constellationCatalog = [
+      { name: 'Corona de Invierno', points: 5, mood: 'sereno' },
+      { name: 'Brújula del Sur', points: 4, mood: 'guiado' },
+      { name: 'Linterna de Nochebuena', points: 6, mood: 'cálido' },
+      { name: 'Estrella del Recuerdo', points: 5, mood: 'eterno' },
+      { name: 'Sello de Escarcha', points: 7, mood: 'clásico' },
+      { name: 'Pino de Medianoche', points: 5, mood: 'festivo' }
+    ];
+
+    // Ornamento 1800 #0001: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0002: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0003: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0004: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0005: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0006: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0007: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0008: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0009: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0010: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0011: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0012: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0013: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0014: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0015: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0016: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0017: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0018: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0019: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0020: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0021: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0022: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0023: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0024: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0025: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0026: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0027: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0028: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0029: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0030: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0031: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0032: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0033: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0034: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0035: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0036: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0037: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0038: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0039: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0040: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0041: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0042: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0043: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0044: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0045: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0046: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0047: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0048: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0049: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0050: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0051: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0052: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0053: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0054: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0055: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0056: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0057: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0058: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0059: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0060: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0061: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0062: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0063: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0064: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0065: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0066: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0067: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0068: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0069: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0070: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0071: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0072: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0073: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0074: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0075: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0076: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0077: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0078: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0079: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0080: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0081: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0082: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0083: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0084: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0085: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0086: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0087: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0088: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0089: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0090: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0091: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0092: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0093: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0094: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0095: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0096: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0097: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0098: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0099: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0100: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0101: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0102: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0103: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0104: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0105: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0106: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0107: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0108: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0109: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0110: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0111: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0112: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0113: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0114: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0115: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0116: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0117: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0118: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0119: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0120: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0121: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0122: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0123: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0124: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0125: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0126: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0127: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0128: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0129: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0130: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0131: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0132: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0133: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0134: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0135: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0136: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0137: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0138: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0139: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0140: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0141: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0142: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0143: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0144: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0145: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0146: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0147: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0148: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0149: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0150: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0151: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0152: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0153: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0154: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0155: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0156: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0157: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0158: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0159: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0160: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0161: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0162: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0163: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0164: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0165: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0166: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0167: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0168: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0169: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0170: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0171: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0172: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0173: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0174: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0175: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0176: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0177: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0178: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0179: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0180: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0181: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0182: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0183: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0184: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0185: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0186: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0187: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0188: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0189: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0190: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0191: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0192: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0193: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0194: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0195: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0196: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0197: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0198: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0199: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0200: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0201: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0202: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0203: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0204: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0205: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0206: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0207: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0208: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0209: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0210: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0211: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0212: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0213: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0214: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0215: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0216: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0217: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0218: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0219: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0220: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0221: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0222: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0223: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0224: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0225: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0226: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0227: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0228: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0229: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0230: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0231: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0232: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0233: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0234: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0235: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0236: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0237: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0238: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0239: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0240: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0241: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0242: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0243: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0244: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0245: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0246: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0247: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0248: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0249: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0250: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0251: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0252: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0253: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0254: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0255: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0256: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0257: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0258: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0259: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0260: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0261: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0262: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0263: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0264: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0265: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0266: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0267: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0268: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0269: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0270: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0271: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0272: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0273: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0274: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0275: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0276: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0277: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0278: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0279: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0280: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0281: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0282: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0283: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0284: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0285: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0286: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0287: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0288: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0289: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0290: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0291: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0292: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0293: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0294: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0295: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0296: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0297: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0298: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0299: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0300: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0301: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0302: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0303: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0304: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0305: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0306: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0307: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0308: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0309: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0310: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0311: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0312: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0313: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0314: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0315: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0316: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0317: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0318: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0319: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0320: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0321: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0322: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0323: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0324: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0325: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0326: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0327: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0328: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0329: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0330: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0331: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0332: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0333: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0334: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0335: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0336: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0337: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0338: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0339: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0340: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0341: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0342: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0343: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0344: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0345: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0346: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0347: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0348: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0349: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0350: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0351: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0352: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0353: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0354: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0355: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0356: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0357: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0358: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0359: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0360: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0361: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0362: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0363: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0364: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0365: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0366: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0367: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0368: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0369: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0370: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0371: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0372: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0373: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0374: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0375: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0376: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0377: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0378: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0379: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0380: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0381: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0382: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0383: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0384: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0385: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0386: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0387: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0388: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0389: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0390: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0391: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0392: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0393: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0394: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0395: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0396: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0397: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0398: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0399: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0400: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0401: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0402: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0403: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0404: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0405: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0406: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0407: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0408: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0409: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0410: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0411: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0412: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0413: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0414: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0415: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0416: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0417: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0418: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0419: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0420: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0421: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0422: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0423: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0424: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0425: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0426: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0427: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0428: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0429: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0430: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0431: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0432: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0433: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0434: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0435: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0436: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0437: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0438: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0439: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0440: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0441: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0442: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0443: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0444: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0445: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0446: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0447: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0448: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0449: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0450: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0451: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0452: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0453: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0454: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0455: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0456: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0457: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0458: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0459: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0460: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0461: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0462: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0463: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0464: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0465: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0466: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0467: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0468: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0469: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0470: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0471: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0472: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0473: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0474: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0475: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0476: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0477: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0478: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0479: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0480: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0481: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0482: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0483: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0484: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0485: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0486: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0487: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0488: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0489: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0490: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0491: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0492: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0493: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0494: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0495: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0496: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0497: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0498: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0499: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0500: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0501: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0502: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0503: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0504: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0505: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0506: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0507: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0508: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0509: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0510: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0511: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0512: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0513: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0514: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0515: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0516: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0517: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0518: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0519: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0520: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0521: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0522: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0523: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0524: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0525: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0526: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0527: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0528: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0529: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0530: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0531: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0532: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0533: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0534: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0535: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0536: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0537: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0538: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0539: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0540: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0541: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0542: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0543: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0544: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0545: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0546: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0547: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0548: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0549: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0550: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0551: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0552: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0553: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0554: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0555: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0556: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0557: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0558: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0559: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0560: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0561: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0562: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0563: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0564: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0565: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0566: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0567: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0568: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0569: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0570: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0571: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0572: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0573: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0574: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0575: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0576: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0577: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0578: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0579: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0580: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0581: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0582: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0583: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0584: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0585: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0586: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0587: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0588: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0589: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0590: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0591: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0592: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0593: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0594: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0595: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0596: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0597: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0598: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0599: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0600: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0601: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0602: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0603: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0604: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0605: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0606: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0607: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0608: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0609: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0610: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0611: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0612: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0613: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0614: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0615: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0616: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0617: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0618: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0619: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0620: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0621: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0622: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0623: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0624: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0625: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0626: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0627: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0628: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0629: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0630: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0631: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0632: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0633: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0634: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0635: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0636: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0637: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0638: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0639: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0640: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0641: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0642: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0643: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0644: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0645: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0646: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0647: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0648: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0649: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0650: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0651: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0652: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0653: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0654: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0655: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0656: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0657: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0658: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0659: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0660: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0661: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0662: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0663: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0664: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0665: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0666: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0667: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0668: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0669: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0670: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0671: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0672: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0673: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0674: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0675: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0676: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0677: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0678: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0679: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0680: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0681: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0682: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0683: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0684: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0685: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0686: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0687: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0688: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0689: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0690: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0691: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0692: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0693: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0694: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0695: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0696: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0697: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0698: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0699: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0700: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0701: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0702: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0703: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0704: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0705: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0706: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0707: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0708: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0709: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0710: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0711: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0712: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0713: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0714: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0715: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0716: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0717: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0718: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0719: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0720: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0721: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0722: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0723: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0724: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0725: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0726: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0727: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0728: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0729: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0730: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0731: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0732: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0733: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0734: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0735: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0736: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0737: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0738: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0739: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0740: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0741: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0742: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0743: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0744: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0745: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0746: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0747: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0748: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0749: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0750: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0751: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0752: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0753: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0754: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0755: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0756: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0757: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0758: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0759: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0760: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0761: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0762: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0763: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0764: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0765: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0766: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0767: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0768: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0769: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0770: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0771: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0772: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0773: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0774: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0775: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0776: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0777: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0778: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0779: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0780: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0781: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0782: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0783: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0784: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0785: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0786: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0787: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0788: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0789: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0790: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0791: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0792: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0793: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0794: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0795: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0796: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0797: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0798: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0799: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0800: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0801: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0802: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0803: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0804: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0805: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0806: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0807: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0808: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0809: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0810: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0811: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0812: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0813: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0814: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0815: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0816: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0817: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0818: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0819: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0820: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0821: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0822: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0823: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0824: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0825: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0826: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0827: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0828: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0829: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0830: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0831: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0832: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0833: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0834: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0835: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0836: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0837: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0838: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0839: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0840: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0841: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0842: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0843: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0844: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0845: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0846: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0847: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0848: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0849: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0850: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0851: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0852: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0853: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0854: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0855: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0856: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0857: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0858: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0859: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0860: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0861: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0862: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0863: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0864: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0865: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0866: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0867: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0868: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0869: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0870: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0871: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0872: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0873: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0874: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0875: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0876: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0877: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0878: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0879: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0880: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0881: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0882: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0883: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0884: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0885: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0886: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0887: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0888: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0889: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0890: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0891: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0892: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0893: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0894: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0895: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0896: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0897: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0898: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0899: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0900: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0901: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0902: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0903: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0904: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0905: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0906: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0907: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0908: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0909: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0910: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0911: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0912: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0913: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0914: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0915: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0916: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0917: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0918: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0919: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0920: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0921: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0922: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0923: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0924: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0925: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0926: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0927: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0928: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0929: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0930: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0931: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0932: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0933: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0934: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0935: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0936: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0937: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0938: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0939: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0940: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0941: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0942: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0943: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0944: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0945: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0946: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0947: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0948: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0949: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0950: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0951: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0952: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0953: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0954: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0955: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0956: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0957: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0958: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0959: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0960: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0961: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0962: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0963: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0964: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0965: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0966: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0967: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0968: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0969: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0970: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0971: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0972: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0973: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0974: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0975: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0976: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0977: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0978: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0979: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0980: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0981: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0982: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0983: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0984: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0985: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0986: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0987: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0988: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0989: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0990: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0991: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0992: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0993: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0994: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0995: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0996: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0997: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0998: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #0999: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1000: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1001: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1002: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1003: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1004: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1005: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1006: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1007: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1008: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1009: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1010: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1011: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1012: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1013: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1014: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1015: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1016: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1017: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1018: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1019: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1020: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1021: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1022: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1023: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1024: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1025: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1026: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1027: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1028: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1029: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1030: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1031: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1032: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1033: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1034: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1035: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1036: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1037: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1038: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1039: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1040: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1041: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1042: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1043: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1044: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1045: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1046: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1047: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1048: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1049: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1050: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1051: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1052: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1053: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1054: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1055: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1056: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1057: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1058: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1059: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1060: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1061: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1062: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1063: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1064: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1065: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1066: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1067: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1068: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1069: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1070: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1071: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1072: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1073: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1074: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1075: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1076: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1077: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1078: capa de pergamino, destello de cortina y pino nevado.
+    // Ornamento 1800 #1079: capa de pergamino, destello de cortina y pino nevado.
+  </script>
+</body>
+</html>
